@@ -10,20 +10,17 @@
  *
  * @param game current game state
  * @param block block about to be rotated
- * @return 0 on successful rotation, 1 otherwise
- *  */
-int rotateBlock(GameInfo_t *game, tetramino_t *block);
+ */
+void rotateBlock(GameInfo_t *game, tetramino_t *block);
 
 /**
- * Returns the position the block spawns at
- * Position is represented by the coordinates of the top left corner
+ * Checks if the block can rotate clockwise
  *
  * @param game current game state
- * @param block block about to be spawned
- * @param position coordinates of the top left corner
- * */
-void getBlockInitialPosition(GameInfo_t *game, tetramino_t *block,
-                             point_t *position);
+ * @param block block about to be rotated
+ * @return 0 if the block can rotate, 1 otherwise
+ */
+int checkRotationCollision(GameInfo_t *game, tetramino_t *block);
 
 /**
  * Rotates the I block clockwise
@@ -31,7 +28,7 @@ void getBlockInitialPosition(GameInfo_t *game, tetramino_t *block,
  * @param game current game state
  * @param block block about to be rotated
  * @return 0 on successful rotation, 1 otherwise
- *  */
+ */
 int rotateI(GameInfo_t *game, tetramino_t *block);
 
 /**
@@ -40,7 +37,7 @@ int rotateI(GameInfo_t *game, tetramino_t *block);
  * @param game current game state
  * @param block block about to be rotated
  * @return 0 on successful rotation, 1 otherwise
- *  */
+ */
 int rotateJ(GameInfo_t *game, tetramino_t *block);
 
 /**
@@ -49,7 +46,7 @@ int rotateJ(GameInfo_t *game, tetramino_t *block);
  * @param game current game state
  * @param block block about to be rotated
  * @return 0 on successful rotation, 1 otherwise
- *  */
+ */
 int rotateL(GameInfo_t *game, tetramino_t *block);
 
 /**
@@ -58,7 +55,7 @@ int rotateL(GameInfo_t *game, tetramino_t *block);
  * @param game current game state
  * @param block block about to be rotated
  * @return 0 on successful rotation, 1 otherwise
- *  */
+ */
 int rotateO(GameInfo_t *game, tetramino_t *block);
 
 /**
@@ -67,7 +64,7 @@ int rotateO(GameInfo_t *game, tetramino_t *block);
  * @param game current game state
  * @param block block about to be rotated
  * @return 0 on successful rotation, 1 otherwise
- *  */
+ */
 int rotateS(GameInfo_t *game, tetramino_t *block);
 
 /**
@@ -76,7 +73,7 @@ int rotateS(GameInfo_t *game, tetramino_t *block);
  * @param game current game state
  * @param block block about to be rotated
  * @return 0 on successful rotation, 1 otherwise
- *  */
+ */
 int rotateT(GameInfo_t *game, tetramino_t *block);
 
 /**
@@ -85,7 +82,80 @@ int rotateT(GameInfo_t *game, tetramino_t *block);
  * @param game current game state
  * @param block block about to be rotated
  * @return 0 on successful rotation, 1 otherwise
- *  */
+ */
 int rotateZ(GameInfo_t *game, tetramino_t *block);
+
+/**
+ * Sets the position of the block
+ *
+ * @param game current game state
+ * @param block target block
+ * @param pivot new pivot point
+ */
+void setBlockPosition(GameInfo_t *game, tetramino_t *block, point_t pivot);
+
+/**
+ * Sets the initial position of the block.
+ * Initial position is spawn position
+ *
+ * @param game current game state
+ * @param block target block
+ */
+void setInitialPosition(GameInfo_t *game, tetramino_t *block);
+
+/**
+ * Moves the block in the given direction
+ *
+ * @param game current game state
+ * @param block target block
+ * @param direction vector of movement
+ */
+void moveBlock(GameInfo_t *game, tetramino_t *block, point_t direction);
+
+/**
+ * Checks if the block can move in the given direction
+ *
+ * @param game current game state
+ * @param block target block
+ * @param direction vector of movement
+ * @return 0 if the block can move, 1 otherwise
+ */
+int checkMovementCollision(GameInfo_t *game, tetramino_t *block,
+                           point_t direction);
+
+/**
+ * Moves the block down one level
+ *
+ * @param game current game state
+ * @param block target block
+ * @return 0 on successful move, 1 otherwise
+ */
+int moveBlockDown(GameInfo_t *game, tetramino_t *block);
+
+/**
+ * Moves the block left one level
+ *
+ * @param game current game state
+ * @param block target block
+ * @return 0 on successful move, 1 otherwise
+ */
+int moveBlockLeft(GameInfo_t *game, tetramino_t *block);
+
+/**
+ * Moves the block right one level
+ *
+ * @param game current game state
+ * @param block target block
+ * @return 0 on successful move, 1 otherwise
+ */
+int moveBlockRight(GameInfo_t *game, tetramino_t *block);
+
+/**
+ * Drops the block to the ground
+ *
+ * @param game current game state
+ * @param block target block
+ */
+void dropBlock(GameInfo_t *game, tetramino_t *block);
 
 #endif

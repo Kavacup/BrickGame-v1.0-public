@@ -10,7 +10,8 @@ typedef struct {
 } point_t;
 
 typedef struct {
-  point_t occupied[4];
+  point_t pivot;
+  point_t occupied[4];  // diviations from pivot
   tetramino_type_t type;
   int state;  // rotation array index, 0 - initial, cycles up
 } tetramino_t;

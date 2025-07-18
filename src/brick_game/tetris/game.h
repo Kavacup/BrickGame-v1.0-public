@@ -60,14 +60,24 @@ tetramino_t *getTetramino(tetramino_type_t type);
  *
  * @param game current game state
  * @param block tetramino to be placed
+ * @return 1 if the top is reached, 0 otherwise
  *
  * @warning Invalidates pointer to the tetramino
  */
-void placeTetramino(GameInfo_t *game, tetramino_t *block);
+int placeTetramino(GameInfo_t *game, tetramino_t *block);
 
 /**
  * Returns a random tetramino type
  */
 tetramino_type_t getRandomTetramino();
+
+/**
+ * Spawns a new tetramino
+ *
+ * @param game current game state
+ * @param type type of the tetramino
+ * @return 0 on successful spawn, 1 if the space is occupied
+ */
+int spawnBlock(GameInfo_t *game, tetramino_type_t type);
 
 #endif

@@ -17,7 +17,7 @@ typedef enum {
 
 typedef struct {
   int **field;
-  int **next;
+  int **next;  // next piece 4x4, 0 - empty
   int score;
   int high_score;
   int level;

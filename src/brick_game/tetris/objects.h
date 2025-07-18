@@ -16,4 +16,20 @@ typedef struct {
   int state;  // rotation array index, 0 - initial, cycles up
 } tetramino_t;
 
+/**
+ * Prepares the 4x4 array for the next block to spawn.
+ * Every non-zero value means that the block is present in it
+ *
+ * Example:
+ * {{0 0 0 0},
+ * {1 1 0 0},
+ * {0 1 1 0},
+ * {0 0 0 0}}
+ * - for Z block
+ *
+ * @param block target block
+ * @param next out 4x4 array
+ */
+void formatNextBlock(tetramino_t* block, int** next);
+
 #endif

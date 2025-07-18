@@ -158,4 +158,14 @@ int moveBlockRight(GameInfo_t *game, tetramino_t *block);
  */
 void dropBlock(GameInfo_t *game, tetramino_t *block);
 
+/**
+ * Checks if the block is out of the game field.
+ * OOB means any of it's point coordinates < 0 or > field size
+ *
+ * @param game current game state
+ * @param block target block
+ * @return 1 if the block is out of bounds, 0 otherwise
+ */
+int checkBlockOutOfBounds(GameInfo_t *game, tetramino_t *block);
+
 #endif

@@ -5,6 +5,12 @@
 #include "objects.h"
 #include "tetrisAPI.h"
 
+typedef struct {
+  GameInfo_t *game;
+  tetramino_t *block;
+  tetramino_t *next;
+} GameContext_t;
+
 /**
  * Clears the grid
  *
@@ -72,12 +78,36 @@ int placeTetramino(GameInfo_t *game, tetramino_t *block);
 tetramino_type_t getRandomTetramino();
 
 /**
- * Spawns a new tetramino
+ * Spawns a new tetramino from next, generates new next
  *
- * @param game current game state
- * @param type type of the tetramino
+ * @param context current game context
  * @return 0 on successful spawn, 1 if the space is occupied
  */
-int spawnBlock(GameInfo_t *game, tetramino_type_t type);
+int spawnNewBlock(GameContext_t *context);
+
+void generateNextBlock(GameContext_t *context);
+
+/**
+ * Returns static game info structure
+ *
+ * @return pointer to the game info
+ * @warning Do not free
+ */
+GameInfo_t *getGameInfo();
+
+/**
+ * Returns static game context structure
+ *
+ * @return pointer to the game context
+ * @warning Do not free
+ */
+GameContext_t *getGameContext();
+
+/**
+ * Frees the game context
+ *
+ * @param context target game context
+ */
+void destroyGameContext(GameContext_t *context);
 
 #endif

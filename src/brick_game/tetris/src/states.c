@@ -13,9 +13,6 @@ void rotateBlock(GameInfo_t *game, tetramino_t *block) {
     case L:
       rotateL(game, block);
       break;
-    case O:
-      rotateO(game, block);
-      break;
     case S:
       rotateS(game, block);
       break;
@@ -25,7 +22,7 @@ void rotateBlock(GameInfo_t *game, tetramino_t *block) {
     case Z:
       rotateZ(game, block);
       break;
-    default:
+    default:  // O
       break;
   }
 }
@@ -35,6 +32,8 @@ int checkRotationCollision(GameInfo_t *game, tetramino_t *block) {
   tetramino_state_t state = block->state;
   if (block->type == I) {
     res = checkRotationCollisionI(game, block);
+  } else if (block->type == O) {
+    res = 0;
   } else if (state == S0) {
     res = checkRotationCollisionS0(game, block);
   } else if (state == SR) {
@@ -158,68 +157,179 @@ int checkRotationCollisionSL(GameInfo_t *game, tetramino_t *block) {
   return res;
 }
 
-/**
- * Rotates the I block clockwise
- *
- * @param game current game state
- * @param block block about to be rotated
- * @return 0 on successful rotation, 1 otherwise
- */
-int rotateI(GameInfo_t *game, tetramino_t *block);
+void rotateI(GameInfo_t *game, tetramino_t *block) {
+  tetramino_state_t state = block->state;
+  if (state == S0) {
+    block->state = SR;
+    block->occupied[0] = (point_t){{0, -1}};
+    block->occupied[1] = (point_t){{0, 0}};
+    block->occupied[2] = (point_t){{0, 1}};
+    block->occupied[3] = (point_t){{0, 2}};
+  } else if (state == SR) {
+    block->state = S2;
+    block->occupied[0] = (point_t){{-2, 0}};
+    block->occupied[1] = (point_t){{-1, 0}};
+    block->occupied[2] = (point_t){{0, 0}};
+    block->occupied[3] = (point_t){{1, 0}};
+  } else if (state == S2) {
+    block->state = SL;
+    block->occupied[0] = (point_t){{0, -2}};
+    block->occupied[1] = (point_t){{0, -1}};
+    block->occupied[2] = (point_t){{0, 0}};
+    block->occupied[3] = (point_t){{0, 1}};
+  } else {
+    block->state = S0;
+    block->occupied[0] = (point_t){{-1, 0}};
+    block->occupied[1] = (point_t){{0, 0}};
+    block->occupied[2] = (point_t){{1, 0}};
+    block->occupied[3] = (point_t){{2, 0}};
+  }
+}
 
-/**
- * Rotates the J block clockwise
- *
- * @param game current game state
- * @param block block about to be rotated
- * @return 0 on successful rotation, 1 otherwise
- */
-int rotateJ(GameInfo_t *game, tetramino_t *block);
+void rotateJ(GameInfo_t *game, tetramino_t *block) {
+  tetramino_state_t state = block->state;
+  if (state == S0) {
+    block->state = SR;
+    block->occupied[0] = (point_t){{-1, -1}};
+    block->occupied[1] = (point_t){{0, -1}};
+    block->occupied[2] = (point_t){{0, 0}};
+    block->occupied[3] = (point_t){{0, 1}};
+  } else if (state == SR) {
+    block->state = S2;
+    block->occupied[0] = (point_t){{-1, 0}};
+    block->occupied[1] = (point_t){{0, 0}};
+    block->occupied[2] = (point_t){{1, 0}};
+    block->occupied[3] = (point_t){{1, 1}};
+  } else if (state == S2) {
+    block->state = SL;
+    block->occupied[0] = (point_t){{-1, 1}};
+    block->occupied[1] = (point_t){{0, 1}};
+    block->occupied[2] = (point_t){{0, 0}};
+    block->occupied[3] = (point_t){{0, -1}};
+  } else {
+    block->state = S0;
+    block->occupied[0] = (point_t){{-1, -1}};
+    block->occupied[1] = (point_t){{-1, 0}};
+    block->occupied[2] = (point_t){{0, 0}};
+    block->occupied[3] = (point_t){{1, 0}};
+  }
+}
 
-/**
- * Rotates the L block clockwise
- *
- * @param game current game state
- * @param block block about to be rotated
- * @return 0 on successful rotation, 1 otherwise
- */
-int rotateL(GameInfo_t *game, tetramino_t *block);
+void rotateL(GameInfo_t *game, tetramino_t *block) {
+  tetramino_state_t state = block->state;
+  if (state == S0) {
+    block->state = SR;
+    block->occupied[0] = (point_t){{0, -1}};
+    block->occupied[1] = (point_t){{0, 0}};
+    block->occupied[2] = (point_t){{0, 1}};
+    block->occupied[3] = (point_t){{1, 1}};
+  } else if (state == SR) {
+    block->state = S2;
+    block->occupied[0] = (point_t){{-1, 1}};
+    block->occupied[1] = (point_t){{-1, 0}};
+    block->occupied[2] = (point_t){{0, 0}};
+    block->occupied[3] = (point_t){{1, 0}};
+  } else if (state == S2) {
+    block->state = SL;
+    block->occupied[0] = (point_t){{-1, -1}};
+    block->occupied[1] = (point_t){{0, -1}};
+    block->occupied[2] = (point_t){{0, 0}};
+    block->occupied[3] = (point_t){{0, 1}};
+  } else {
+    block->state = S0;
+    block->occupied[0] = (point_t){{-1, 0}};
+    block->occupied[1] = (point_t){{0, 0}};
+    block->occupied[2] = (point_t){{1, 0}};
+    block->occupied[3] = (point_t){{1, -1}};
+  }
+}
 
-/**
- * Rotates the O block clockwise
- *
- * @param game current game state
- * @param block block about to be rotated
- * @return 0 on successful rotation, 1 otherwise
- */
-int rotateO(GameInfo_t *game, tetramino_t *block);
+void rotateS(GameInfo_t *game, tetramino_t *block) {
+  tetramino_state_t state = block->state;
+  if (state == S0) {
+    block->state = SR;
+    block->occupied[0] = (point_t){{0, 1}};
+    block->occupied[1] = (point_t){{0, 0}};
+    block->occupied[2] = (point_t){{1, 0}};
+    block->occupied[3] = (point_t){{1, 1}};
+  } else if (state == SR) {
+    block->state = S2;
+    block->occupied[0] = (point_t){{-1, 1}};
+    block->occupied[1] = (point_t){{0, 1}};
+    block->occupied[2] = (point_t){{0, 0}};
+    block->occupied[3] = (point_t){{1, 0}};
+  } else if (state == S2) {
+    block->state = SL;
+    block->occupied[0] = (point_t){{-1, -1}};
+    block->occupied[1] = (point_t){{-1, 0}};
+    block->occupied[2] = (point_t){{0, 0}};
+    block->occupied[3] = (point_t){{0, 1}};
+  } else {
+    block->state = S0;
+    block->occupied[0] = (point_t){{-1, 0}};
+    block->occupied[1] = (point_t){{0, 0}};
+    block->occupied[2] = (point_t){{0, 1}};
+    block->occupied[3] = (point_t){{1, 1}};
+  }
+}
 
-/**
- * Rotates the S block clockwise
- *
- * @param game current game state
- * @param block block about to be rotated
- * @return 0 on successful rotation, 1 otherwise
- */
-int rotateS(GameInfo_t *game, tetramino_t *block);
+void rotateT(GameInfo_t *game, tetramino_t *block) {
+  tetramino_state_t state = block->state;
+  if (state == S0) {
+    block->state = SR;
+    block->occupied[0] = (point_t){{0, -1}};
+    block->occupied[1] = (point_t){{0, 0}};
+    block->occupied[2] = (point_t){{0, 1}};
+    block->occupied[3] = (point_t){{1, 0}};
+  } else if (state == SR) {
+    block->state = S2;
+    block->occupied[0] = (point_t){{-1, 0}};
+    block->occupied[1] = (point_t){{0, 0}};
+    block->occupied[2] = (point_t){{1, 0}};
+    block->occupied[3] = (point_t){{0, 1}};
+  } else if (state == S2) {
+    block->state = SL;
+    block->occupied[0] = (point_t){{0, -1}};
+    block->occupied[1] = (point_t){{0, 0}};
+    block->occupied[2] = (point_t){{0, 1}};
+    block->occupied[3] = (point_t){{-1, 0}};
+  } else {
+    block->state = S0;
+    block->occupied[0] = (point_t){{-1, 0}};
+    block->occupied[1] = (point_t){{0, 0}};
+    block->occupied[2] = (point_t){{1, 0}};
+    block->occupied[3] = (point_t){{0, -1}};
+  }
+}
 
-/**
- * Rotates the T block clockwise
- *
- * @param game current game state
- * @param block block about to be rotated
- * @return 0 on successful rotation, 1 otherwise
- */
-int rotateT(GameInfo_t *game, tetramino_t *block);
-
-/**
- * Rotates the Z block clockwise
- *
- * @param game current game state
- * @param block block about to be rotated
- * @return 0 on successful rotation, 1 otherwise
- */
-int rotateZ(GameInfo_t *game, tetramino_t *block);
+void rotateZ(GameInfo_t *game, tetramino_t *block) {
+  tetramino_state_t state = block->state;
+  if (state == S0) {
+    block->state = SR;
+    block->occupied[0] = (point_t){{1, -1}};
+    block->occupied[1] = (point_t){{1, 0}};
+    block->occupied[2] = (point_t){{0, 0}};
+    block->occupied[3] = (point_t){{0, 1}};
+  } else if (state == SR) {
+    block->state = S2;
+    block->occupied[0] = (point_t){{-1, 0}};
+    block->occupied[1] = (point_t){{0, 0}};
+    block->occupied[2] = (point_t){{0, 1}};
+    block->occupied[3] = (point_t){{1, 1}};
+  } else if (state == S2) {
+    block->state = SL;
+    block->occupied[0] = (point_t){{0, -1}};
+    block->occupied[1] = (point_t){{0, 0}};
+    block->occupied[2] = (point_t){{-1, 0}};
+    block->occupied[3] = (point_t){{-1, 1}};
+  } else {
+    block->state = S0;
+    block->occupied[0] = (point_t){{-1, -1}};
+    block->occupied[1] = (point_t){{0, -1}};
+    block->occupied[2] = (point_t){{0, 0}};
+    block->occupied[3] = (point_t){{1, 0}};
+  }
+}
 
 void setBlockPosition(tetramino_t *block, point_t pivot) {
   block->pivot = pivot;

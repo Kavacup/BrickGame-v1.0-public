@@ -110,63 +110,48 @@ int checkRotationCollisionSL(GameInfo_t *game, tetramino_t *block);
  *
  * @param game current game state
  * @param block block about to be rotated
- * @return 0 on successful rotation, 1 otherwise
  */
-int rotateI(GameInfo_t *game, tetramino_t *block);
+void rotateI(GameInfo_t *game, tetramino_t *block);
 
 /**
  * Rotates the J block clockwise
  *
  * @param game current game state
  * @param block block about to be rotated
- * @return 0 on successful rotation, 1 otherwise
  */
-int rotateJ(GameInfo_t *game, tetramino_t *block);
+void rotateJ(GameInfo_t *game, tetramino_t *block);
 
 /**
  * Rotates the L block clockwise
  *
  * @param game current game state
  * @param block block about to be rotated
- * @return 0 on successful rotation, 1 otherwise
  */
-int rotateL(GameInfo_t *game, tetramino_t *block);
-
-/**
- * Rotates the O block clockwise
- *
- * @param game current game state
- * @param block block about to be rotated
- * @return 0 on successful rotation, 1 otherwise
- */
-int rotateO(GameInfo_t *game, tetramino_t *block);
+void rotateL(GameInfo_t *game, tetramino_t *block);
 
 /**
  * Rotates the S block clockwise
  *
  * @param game current game state
  * @param block block about to be rotated
- * @return 0 on successful rotation, 1 otherwise
  */
-int rotateS(GameInfo_t *game, tetramino_t *block);
+void rotateS(GameInfo_t *game, tetramino_t *block);
 
 /**
  * Rotates the T block clockwise
  *
  * @param game current game state
  * @param block block about to be rotated
- * @return 0 on successful rotation, 1 otherwise
  */
-int rotateT(GameInfo_t *game, tetramino_t *block);
+void rotateT(GameInfo_t *game, tetramino_t *block);
 
 /**
  * Rotates the Z block clockwise
  *
  * @param game current game state
  * @param block block about to be rotated
- * @return 0 on successful rotation, 1 otherwise
  */
-int rotateZ(GameInfo_t *game, tetramino_t *block);
+void rotateZ(GameInfo_t *game, tetramino_t *block);
 
 /**
  * Sets the position of the block

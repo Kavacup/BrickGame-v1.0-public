@@ -23,6 +23,89 @@ void rotateBlock(GameInfo_t *game, tetramino_t *block);
 int checkRotationCollision(GameInfo_t *game, tetramino_t *block);
 
 /**
+ * Checks if the I-block can rotate clockwise
+ *
+ * @param game current game state
+ * @param block block about to be rotated
+ * @return 0 if the block can rotate, 1 otherwise
+ *
+ * @warning Only for I-block
+ */
+int checkRotationCollisionI(GameInfo_t *game, tetramino_t *block);
+
+/**
+ * SRS check of rotation S0->SR for I-block
+ *
+ * @param game current game state
+ * @param block block about to be rotated
+ * @return 0 if the block can rotate, 1 otherwise
+ */
+int checkRotationCollisionIS0(GameInfo_t *game, tetramino_t *block);
+
+/**
+ * SRS check of rotation SR->S2 for I-block
+ *
+ * @param game current game state
+ * @param block block about to be rotated
+ * @return 0 if the block can rotate, 1 otherwise
+ */
+int checkRotationCollisionISR(GameInfo_t *game, tetramino_t *block);
+
+/**
+ * SRS check of rotation S2->SL for I-block
+ *
+ * @param game current game state
+ * @param block block about to be rotated
+ * @return 0 if the block can rotate, 1 otherwise
+ */
+int checkRotationCollisionIS2(GameInfo_t *game, tetramino_t *block);
+
+/**
+ * SRS check of rotation SL->S0 for I-block
+ *
+ * @param game current game state
+ * @param block block about to be rotated
+ * @return 0 if the block can rotate, 1 otherwise
+ */
+int checkRotationCollisionISL(GameInfo_t *game, tetramino_t *block);
+
+/**
+ * SRS check of rotation S0->SR
+ *
+ * @param game current game state
+ * @param block block about to be rotated
+ * @return 0 if the block can rotate, 1 otherwise
+ */
+int checkRotationCollisionS0(GameInfo_t *game, tetramino_t *block);
+
+/**
+ * SRS check of rotation SR->S2
+ *
+ * @param game current game state
+ * @param block block about to be rotated
+ * @return 0 if the block can rotate, 1 otherwise
+ */
+int checkRotationCollisionSR(GameInfo_t *game, tetramino_t *block);
+
+/**
+ * SRS check of rotation S2->SL
+ *
+ * @param game current game state
+ * @param block block about to be rotated
+ * @return 0 if the block can rotate, 1 otherwise
+ */
+int checkRotationCollisionS2(GameInfo_t *game, tetramino_t *block);
+
+/**
+ * SRS check of rotation SL->S0
+ *
+ * @param game current game state
+ * @param block block about to be rotated
+ * @return 0 if the block can rotate, 1 otherwise
+ */
+int checkRotationCollisionSL(GameInfo_t *game, tetramino_t *block);
+
+/**
  * Rotates the I block clockwise
  *
  * @param game current game state
@@ -88,20 +171,18 @@ int rotateZ(GameInfo_t *game, tetramino_t *block);
 /**
  * Sets the position of the block
  *
- * @param game current game state
  * @param block target block
  * @param pivot new pivot point
  */
-void setBlockPosition(GameInfo_t *game, tetramino_t *block, point_t pivot);
+void setBlockPosition(tetramino_t *block, point_t pivot);
 
 /**
  * Sets the initial position of the block.
  * Initial position is spawn position
  *
- * @param game current game state
  * @param block target block
  */
-void setInitialPosition(GameInfo_t *game, tetramino_t *block);
+void setInitialPosition(tetramino_t *block);
 
 /**
  * Moves the block in the given direction
@@ -167,5 +248,62 @@ void dropBlock(GameInfo_t *game, tetramino_t *block);
  * @return 1 if the block is out of bounds, 0 otherwise
  */
 int checkBlockOutOfBounds(GameInfo_t *game, tetramino_t *block);
+
+/**
+ * Fills the tetramino structure
+ *
+ * @param block tetramino to be filled
+ * @param type type of the tetramino
+ */
+void prepareTetramino(tetramino_t *block, tetramino_type_t type);
+
+/**
+ * Fills the tetramino structure for the I block
+ *
+ * @param block target structure
+ */
+void prepareTetraminoI(tetramino_t *block);
+
+/**
+ * Fills the tetramino structure for the J block
+ *
+ * @param block target structure
+ */
+void prepareTetraminoJ(tetramino_t *block);
+
+/**
+ * Fills the tetramino structure for the L block
+ *
+ * @param block target structure
+ */
+void prepareTetraminoL(tetramino_t *block);
+
+/**
+ * Fills the tetramino structure for the O block
+ *
+ * @param block target structure
+ */
+void prepareTetraminoO(tetramino_t *block);
+
+/**
+ * Fills the tetramino structure for the S block
+ *
+ * @param block target structure
+ */
+void prepareTetraminoS(tetramino_t *block);
+
+/**
+ * Fills the tetramino structure for the T block
+ *
+ * @param block target structure
+ */
+void prepareTetraminoT(tetramino_t *block);
+
+/**
+ * Fills the tetramino structure for the Z block
+ *
+ * @param block target structure
+ */
+void prepareTetraminoZ(tetramino_t *block);
 
 #endif

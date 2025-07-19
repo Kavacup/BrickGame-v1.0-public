@@ -170,13 +170,12 @@ void setBlockPosition(tetramino_t *block, point_t pivot);
 void setInitialPosition(tetramino_t *block);
 
 /**
- * Moves the block in the given direction
+ * Forcefully moves the block in the given direction
  *
- * @param game current game state
  * @param block target block
  * @param direction vector of movement
  */
-void moveBlock(GameInfo_t *game, tetramino_t *block, point_t direction);
+void moveBlock(tetramino_t *block, point_t direction);
 
 /**
  * Checks if the block can move in the given direction

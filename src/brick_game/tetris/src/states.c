@@ -339,70 +339,58 @@ void setInitialPosition(tetramino_t *block) {
   setBlockPosition(block, (point_t){FIELD_WIDTH / 2, 1});
 }
 
-/**
- * Moves the block in the given direction
- *
- * @param game current game state
- * @param block target block
- * @param direction vector of movement
- */
-void moveBlock(GameInfo_t *game, tetramino_t *block, point_t direction);
+void moveBlock(tetramino_t *block, point_t direction) {
+  block->pivot.x += direction.x;
+  block->pivot.y += direction.y;
+}
 
-/**
- * Checks if the block can move in the given direction
- *
- * @param game current game state
- * @param block target block
- * @param direction vector of movement
- * @return 0 if the block can move, 1 otherwise
- */
 int checkMovementCollision(GameInfo_t *game, tetramino_t *block,
-                           point_t direction);
+                           point_t direction) {
+  int res = 0;
+  tetramino_t copy = *block;
+  moveBlock(&copy, direction);
+  for (int i = 0; i < 4 && !res; i++) {
+    int x = copy.pivot.x + copy.occupied[i].x;
+    int y = copy.pivot.y + copy.occupied[i].y;
+    if (game->field[y][x] != 0) res = 1;
+  }
+  return res;
+}
 
-/**
- * Moves the block down one level
- *
- * @param game current game state
- * @param block target block
- * @return 0 on successful move, 1 otherwise
- */
-int moveBlockDown(GameInfo_t *game, tetramino_t *block);
+int moveBlockDown(GameInfo_t *game, tetramino_t *block) {
+  int res = checkMovementCollision(game, block, (point_t){0, 1});
+  if (!res) moveBlock(block, (point_t){0, 1});
+  return res;
+}
 
-/**
- * Moves the block left one level
- *
- * @param game current game state
- * @param block target block
- * @return 0 on successful move, 1 otherwise
- */
-int moveBlockLeft(GameInfo_t *game, tetramino_t *block);
+int moveBlockLeft(GameInfo_t *game, tetramino_t *block) {
+  int res = checkMovementCollision(game, block, (point_t){-1, 0});
+  if (!res) moveBlock(block, (point_t){-1, 0});
+  return res;
+}
 
-/**
- * Moves the block right one level
- *
- * @param game current game state
- * @param block target block
- * @return 0 on successful move, 1 otherwise
- */
-int moveBlockRight(GameInfo_t *game, tetramino_t *block);
+int moveBlockRight(GameInfo_t *game, tetramino_t *block) {
+  int res = checkMovementCollision(game, block, (point_t){1, 0});
+  if (!res) moveBlock(block, (point_t){1, 0});
+  return res;
+}
 
-/**
- * Drops the block to the ground
- *
- * @param game current game state
- * @param block target block
- */
-void dropBlock(GameInfo_t *game, tetramino_t *block);
+void dropBlock(GameInfo_t *game, tetramino_t *block) {
+  while (!moveBlockDown(game, block));
+}
 
-/**
- * Checks if the block is out of the game field.
- * OOB means any of it's point coordinates < 0 or > field size
- *
- * @param game current game state
- * @param block target block
- * @return 1 if the block is out of bounds, 0 otherwise
- */
-int checkBlockOutOfBounds(GameInfo_t *game, tetramino_t *block);
+int checkBlockOutOfBounds(GameInfo_t *game, tetramino_t *block) {
+  int res = 0;
+  tetramino_t copy = *block;
+  for (int i = 0; i < 4 && !res; i++) {
+    int x = copy.pivot.x + copy.occupied[i].x;
+    int y = copy.pivot.y + copy.occupied[i].y;
+    if (x < 0 || x >= FIELD_WIDTH || y < 0 || y >= FIELD_HEIGHT) {
+      res = 1;
+    }
+  }
+  return res;
+}
 
 void prepareTetramino(tetramino_t *block, tetramino_type_t type) {
   switch (type) {

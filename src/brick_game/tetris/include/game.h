@@ -2,17 +2,8 @@
 #ifndef GAME_H
 #define GAME_H
 
-#include "fsm.h"
 #include "objects.h"
 #include "tetrisAPI.h"
-
-typedef struct {
-  GameInfo_t *game;
-  tetramino_t *block;
-  tetramino_t *next;
-  game_state state;
-  game_loop_state loop_state;
-} GameContext_t;
 
 /**
  * Clears the grid

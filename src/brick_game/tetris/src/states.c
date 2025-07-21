@@ -2,25 +2,25 @@
 
 #include "../include/defines.h"
 
-void rotateBlock(GameInfo_t *game, tetramino_t *block) {
+void rotateBlock(tetramino_t *block) {
   switch (block->type) {
     case I:
-      rotateI(game, block);
+      rotateI(block);
       break;
     case J:
-      rotateJ(game, block);
+      rotateJ(block);
       break;
     case L:
-      rotateL(game, block);
+      rotateL(block);
       break;
     case S:
-      rotateS(game, block);
+      rotateS(block);
       break;
     case T:
-      rotateT(game, block);
+      rotateT(block);
       break;
     case Z:
-      rotateZ(game, block);
+      rotateZ(block);
       break;
     default:  // O
       break;
@@ -64,7 +64,7 @@ int checkRotationCollisionI(GameInfo_t *game, tetramino_t *block) {
 int checkRotationCollisionIS0(GameInfo_t *game, tetramino_t *block) {
   int res = 0;
   tetramino_t copy = *block;
-  rotateBlock(game, &copy);
+  rotateBlock(&copy);
   res |= checkMovementCollision(game, &copy, (point_t){0, 0});
   res |= checkMovementCollision(game, &copy, (point_t){-2, 0});
   res |= checkMovementCollision(game, &copy, (point_t){1, 0});
@@ -76,7 +76,7 @@ int checkRotationCollisionIS0(GameInfo_t *game, tetramino_t *block) {
 int checkRotationCollisionISR(GameInfo_t *game, tetramino_t *block) {
   int res = 0;
   tetramino_t copy = *block;
-  rotateBlock(game, &copy);
+  rotateBlock(&copy);
   res |= checkMovementCollision(game, &copy, (point_t){0, 0});
   res |= checkMovementCollision(game, &copy, (point_t){-1, 0});
   res |= checkMovementCollision(game, &copy, (point_t){2, 0});
@@ -88,7 +88,7 @@ int checkRotationCollisionISR(GameInfo_t *game, tetramino_t *block) {
 int checkRotationCollisionIS2(GameInfo_t *game, tetramino_t *block) {
   int res = 0;
   tetramino_t copy = *block;
-  rotateBlock(game, &copy);
+  rotateBlock(&copy);
   res |= checkMovementCollision(game, &copy, (point_t){0, 0});
   res |= checkMovementCollision(game, &copy, (point_t){2, 0});
   res |= checkMovementCollision(game, &copy, (point_t){-1, 0});
@@ -100,7 +100,7 @@ int checkRotationCollisionIS2(GameInfo_t *game, tetramino_t *block) {
 int checkRotationCollisionISL(GameInfo_t *game, tetramino_t *block) {
   int res = 0;
   tetramino_t copy = *block;
-  rotateBlock(game, &copy);
+  rotateBlock(&copy);
   res |= checkMovementCollision(game, &copy, (point_t){0, 0});
   res |= checkMovementCollision(game, &copy, (point_t){1, 0});
   res |= checkMovementCollision(game, &copy, (point_t){-2, 0});
@@ -112,7 +112,7 @@ int checkRotationCollisionISL(GameInfo_t *game, tetramino_t *block) {
 int checkRotationCollisionS0(GameInfo_t *game, tetramino_t *block) {
   int res = 0;
   tetramino_t copy = *block;
-  rotateBlock(game, &copy);
+  rotateBlock(&copy);
   res |= checkMovementCollision(game, &copy, (point_t){0, 0});
   res |= checkMovementCollision(game, &copy, (point_t){-1, 0});
   res |= checkMovementCollision(game, &copy, (point_t){-1, 1});
@@ -124,7 +124,7 @@ int checkRotationCollisionS0(GameInfo_t *game, tetramino_t *block) {
 int checkRotationCollisionSR(GameInfo_t *game, tetramino_t *block) {
   int res = 0;
   tetramino_t copy = *block;
-  rotateBlock(game, &copy);
+  rotateBlock(&copy);
   res |= checkMovementCollision(game, &copy, (point_t){0, 0});
   res |= checkMovementCollision(game, &copy, (point_t){1, 0});
   res |= checkMovementCollision(game, &copy, (point_t){1, -1});
@@ -136,7 +136,7 @@ int checkRotationCollisionSR(GameInfo_t *game, tetramino_t *block) {
 int checkRotationCollisionS2(GameInfo_t *game, tetramino_t *block) {
   int res = 0;
   tetramino_t copy = *block;
-  rotateBlock(game, &copy);
+  rotateBlock(&copy);
   res |= checkMovementCollision(game, &copy, (point_t){0, 0});
   res |= checkMovementCollision(game, &copy, (point_t){1, 0});
   res |= checkMovementCollision(game, &copy, (point_t){1, 1});
@@ -148,7 +148,7 @@ int checkRotationCollisionS2(GameInfo_t *game, tetramino_t *block) {
 int checkRotationCollisionSL(GameInfo_t *game, tetramino_t *block) {
   int res = 0;
   tetramino_t copy = *block;
-  rotateBlock(game, &copy);
+  rotateBlock(&copy);
   res |= checkMovementCollision(game, &copy, (point_t){0, 0});
   res |= checkMovementCollision(game, &copy, (point_t){-1, 0});
   res |= checkMovementCollision(game, &copy, (point_t){-1, -1});
@@ -157,177 +157,177 @@ int checkRotationCollisionSL(GameInfo_t *game, tetramino_t *block) {
   return res;
 }
 
-void rotateI(GameInfo_t *game, tetramino_t *block) {
+void rotateI(tetramino_t *block) {
   tetramino_state_t state = block->state;
   if (state == S0) {
     block->state = SR;
-    block->occupied[0] = (point_t){{0, -1}};
-    block->occupied[1] = (point_t){{0, 0}};
-    block->occupied[2] = (point_t){{0, 1}};
-    block->occupied[3] = (point_t){{0, 2}};
+    block->occupied[0] = (point_t){0, -1};
+    block->occupied[1] = (point_t){0, 0};
+    block->occupied[2] = (point_t){0, 1};
+    block->occupied[3] = (point_t){0, 2};
   } else if (state == SR) {
     block->state = S2;
-    block->occupied[0] = (point_t){{-2, 0}};
-    block->occupied[1] = (point_t){{-1, 0}};
-    block->occupied[2] = (point_t){{0, 0}};
-    block->occupied[3] = (point_t){{1, 0}};
+    block->occupied[0] = (point_t){-2, 0};
+    block->occupied[1] = (point_t){-1, 0};
+    block->occupied[2] = (point_t){0, 0};
+    block->occupied[3] = (point_t){1, 0};
   } else if (state == S2) {
     block->state = SL;
-    block->occupied[0] = (point_t){{0, -2}};
-    block->occupied[1] = (point_t){{0, -1}};
-    block->occupied[2] = (point_t){{0, 0}};
-    block->occupied[3] = (point_t){{0, 1}};
+    block->occupied[0] = (point_t){0, -2};
+    block->occupied[1] = (point_t){0, -1};
+    block->occupied[2] = (point_t){0, 0};
+    block->occupied[3] = (point_t){0, 1};
   } else {
     block->state = S0;
-    block->occupied[0] = (point_t){{-1, 0}};
-    block->occupied[1] = (point_t){{0, 0}};
-    block->occupied[2] = (point_t){{1, 0}};
-    block->occupied[3] = (point_t){{2, 0}};
+    block->occupied[0] = (point_t){-1, 0};
+    block->occupied[1] = (point_t){0, 0};
+    block->occupied[2] = (point_t){1, 0};
+    block->occupied[3] = (point_t){2, 0};
   }
 }
 
-void rotateJ(GameInfo_t *game, tetramino_t *block) {
+void rotateJ(tetramino_t *block) {
   tetramino_state_t state = block->state;
   if (state == S0) {
     block->state = SR;
-    block->occupied[0] = (point_t){{-1, -1}};
-    block->occupied[1] = (point_t){{0, -1}};
-    block->occupied[2] = (point_t){{0, 0}};
-    block->occupied[3] = (point_t){{0, 1}};
+    block->occupied[0] = (point_t){-1, -1};
+    block->occupied[1] = (point_t){0, -1};
+    block->occupied[2] = (point_t){0, 0};
+    block->occupied[3] = (point_t){0, 1};
   } else if (state == SR) {
     block->state = S2;
-    block->occupied[0] = (point_t){{-1, 0}};
-    block->occupied[1] = (point_t){{0, 0}};
-    block->occupied[2] = (point_t){{1, 0}};
-    block->occupied[3] = (point_t){{1, 1}};
+    block->occupied[0] = (point_t){-1, 0};
+    block->occupied[1] = (point_t){0, 0};
+    block->occupied[2] = (point_t){1, 0};
+    block->occupied[3] = (point_t){1, 1};
   } else if (state == S2) {
     block->state = SL;
-    block->occupied[0] = (point_t){{-1, 1}};
-    block->occupied[1] = (point_t){{0, 1}};
-    block->occupied[2] = (point_t){{0, 0}};
-    block->occupied[3] = (point_t){{0, -1}};
+    block->occupied[0] = (point_t){-1, 1};
+    block->occupied[1] = (point_t){0, 1};
+    block->occupied[2] = (point_t){0, 0};
+    block->occupied[3] = (point_t){0, -1};
   } else {
     block->state = S0;
-    block->occupied[0] = (point_t){{-1, -1}};
-    block->occupied[1] = (point_t){{-1, 0}};
-    block->occupied[2] = (point_t){{0, 0}};
-    block->occupied[3] = (point_t){{1, 0}};
+    block->occupied[0] = (point_t){-1, -1};
+    block->occupied[1] = (point_t){-1, 0};
+    block->occupied[2] = (point_t){0, 0};
+    block->occupied[3] = (point_t){1, 0};
   }
 }
 
-void rotateL(GameInfo_t *game, tetramino_t *block) {
+void rotateL(tetramino_t *block) {
   tetramino_state_t state = block->state;
   if (state == S0) {
     block->state = SR;
-    block->occupied[0] = (point_t){{0, -1}};
-    block->occupied[1] = (point_t){{0, 0}};
-    block->occupied[2] = (point_t){{0, 1}};
-    block->occupied[3] = (point_t){{1, 1}};
+    block->occupied[0] = (point_t){0, -1};
+    block->occupied[1] = (point_t){0, 0};
+    block->occupied[2] = (point_t){0, 1};
+    block->occupied[3] = (point_t){1, 1};
   } else if (state == SR) {
     block->state = S2;
-    block->occupied[0] = (point_t){{-1, 1}};
-    block->occupied[1] = (point_t){{-1, 0}};
-    block->occupied[2] = (point_t){{0, 0}};
-    block->occupied[3] = (point_t){{1, 0}};
+    block->occupied[0] = (point_t){-1, 1};
+    block->occupied[1] = (point_t){-1, 0};
+    block->occupied[2] = (point_t){0, 0};
+    block->occupied[3] = (point_t){1, 0};
   } else if (state == S2) {
     block->state = SL;
-    block->occupied[0] = (point_t){{-1, -1}};
-    block->occupied[1] = (point_t){{0, -1}};
-    block->occupied[2] = (point_t){{0, 0}};
-    block->occupied[3] = (point_t){{0, 1}};
+    block->occupied[0] = (point_t){-1, -1};
+    block->occupied[1] = (point_t){0, -1};
+    block->occupied[2] = (point_t){0, 0};
+    block->occupied[3] = (point_t){0, 1};
   } else {
     block->state = S0;
-    block->occupied[0] = (point_t){{-1, 0}};
-    block->occupied[1] = (point_t){{0, 0}};
-    block->occupied[2] = (point_t){{1, 0}};
-    block->occupied[3] = (point_t){{1, -1}};
+    block->occupied[0] = (point_t){-1, 0};
+    block->occupied[1] = (point_t){0, 0};
+    block->occupied[2] = (point_t){1, 0};
+    block->occupied[3] = (point_t){1, -1};
   }
 }
 
-void rotateS(GameInfo_t *game, tetramino_t *block) {
+void rotateS(tetramino_t *block) {
   tetramino_state_t state = block->state;
   if (state == S0) {
     block->state = SR;
-    block->occupied[0] = (point_t){{0, 1}};
-    block->occupied[1] = (point_t){{0, 0}};
-    block->occupied[2] = (point_t){{1, 0}};
-    block->occupied[3] = (point_t){{1, 1}};
+    block->occupied[0] = (point_t){0, 1};
+    block->occupied[1] = (point_t){0, 0};
+    block->occupied[2] = (point_t){1, 0};
+    block->occupied[3] = (point_t){1, 1};
   } else if (state == SR) {
     block->state = S2;
-    block->occupied[0] = (point_t){{-1, 1}};
-    block->occupied[1] = (point_t){{0, 1}};
-    block->occupied[2] = (point_t){{0, 0}};
-    block->occupied[3] = (point_t){{1, 0}};
+    block->occupied[0] = (point_t){-1, 1};
+    block->occupied[1] = (point_t){0, 1};
+    block->occupied[2] = (point_t){0, 0};
+    block->occupied[3] = (point_t){1, 0};
   } else if (state == S2) {
     block->state = SL;
-    block->occupied[0] = (point_t){{-1, -1}};
-    block->occupied[1] = (point_t){{-1, 0}};
-    block->occupied[2] = (point_t){{0, 0}};
-    block->occupied[3] = (point_t){{0, 1}};
+    block->occupied[0] = (point_t){-1, -1};
+    block->occupied[1] = (point_t){-1, 0};
+    block->occupied[2] = (point_t){0, 0};
+    block->occupied[3] = (point_t){0, 1};
   } else {
     block->state = S0;
-    block->occupied[0] = (point_t){{-1, 0}};
-    block->occupied[1] = (point_t){{0, 0}};
-    block->occupied[2] = (point_t){{0, 1}};
-    block->occupied[3] = (point_t){{1, 1}};
+    block->occupied[0] = (point_t){-1, 0};
+    block->occupied[1] = (point_t){0, 0};
+    block->occupied[2] = (point_t){0, 1};
+    block->occupied[3] = (point_t){1, 1};
   }
 }
 
-void rotateT(GameInfo_t *game, tetramino_t *block) {
+void rotateT(tetramino_t *block) {
   tetramino_state_t state = block->state;
   if (state == S0) {
     block->state = SR;
-    block->occupied[0] = (point_t){{0, -1}};
-    block->occupied[1] = (point_t){{0, 0}};
-    block->occupied[2] = (point_t){{0, 1}};
-    block->occupied[3] = (point_t){{1, 0}};
+    block->occupied[0] = (point_t){0, -1};
+    block->occupied[1] = (point_t){0, 0};
+    block->occupied[2] = (point_t){0, 1};
+    block->occupied[3] = (point_t){1, 0};
   } else if (state == SR) {
     block->state = S2;
-    block->occupied[0] = (point_t){{-1, 0}};
-    block->occupied[1] = (point_t){{0, 0}};
-    block->occupied[2] = (point_t){{1, 0}};
-    block->occupied[3] = (point_t){{0, 1}};
+    block->occupied[0] = (point_t){-1, 0};
+    block->occupied[1] = (point_t){0, 0};
+    block->occupied[2] = (point_t){1, 0};
+    block->occupied[3] = (point_t){0, 1};
   } else if (state == S2) {
     block->state = SL;
-    block->occupied[0] = (point_t){{0, -1}};
-    block->occupied[1] = (point_t){{0, 0}};
-    block->occupied[2] = (point_t){{0, 1}};
-    block->occupied[3] = (point_t){{-1, 0}};
+    block->occupied[0] = (point_t){0, -1};
+    block->occupied[1] = (point_t){0, 0};
+    block->occupied[2] = (point_t){0, 1};
+    block->occupied[3] = (point_t){-1, 0};
   } else {
     block->state = S0;
-    block->occupied[0] = (point_t){{-1, 0}};
-    block->occupied[1] = (point_t){{0, 0}};
-    block->occupied[2] = (point_t){{1, 0}};
-    block->occupied[3] = (point_t){{0, -1}};
+    block->occupied[0] = (point_t){-1, 0};
+    block->occupied[1] = (point_t){0, 0};
+    block->occupied[2] = (point_t){1, 0};
+    block->occupied[3] = (point_t){0, -1};
   }
 }
 
-void rotateZ(GameInfo_t *game, tetramino_t *block) {
+void rotateZ(tetramino_t *block) {
   tetramino_state_t state = block->state;
   if (state == S0) {
     block->state = SR;
-    block->occupied[0] = (point_t){{1, -1}};
-    block->occupied[1] = (point_t){{1, 0}};
-    block->occupied[2] = (point_t){{0, 0}};
-    block->occupied[3] = (point_t){{0, 1}};
+    block->occupied[0] = (point_t){1, -1};
+    block->occupied[1] = (point_t){1, 0};
+    block->occupied[2] = (point_t){0, 0};
+    block->occupied[3] = (point_t){0, 1};
   } else if (state == SR) {
     block->state = S2;
-    block->occupied[0] = (point_t){{-1, 0}};
-    block->occupied[1] = (point_t){{0, 0}};
-    block->occupied[2] = (point_t){{0, 1}};
-    block->occupied[3] = (point_t){{1, 1}};
+    block->occupied[0] = (point_t){-1, 0};
+    block->occupied[1] = (point_t){0, 0};
+    block->occupied[2] = (point_t){0, 1};
+    block->occupied[3] = (point_t){1, 1};
   } else if (state == S2) {
     block->state = SL;
-    block->occupied[0] = (point_t){{0, -1}};
-    block->occupied[1] = (point_t){{0, 0}};
-    block->occupied[2] = (point_t){{-1, 0}};
-    block->occupied[3] = (point_t){{-1, 1}};
+    block->occupied[0] = (point_t){0, -1};
+    block->occupied[1] = (point_t){0, 0};
+    block->occupied[2] = (point_t){-1, 0};
+    block->occupied[3] = (point_t){-1, 1};
   } else {
     block->state = S0;
-    block->occupied[0] = (point_t){{-1, -1}};
-    block->occupied[1] = (point_t){{0, -1}};
-    block->occupied[2] = (point_t){{0, 0}};
-    block->occupied[3] = (point_t){{1, 0}};
+    block->occupied[0] = (point_t){-1, -1};
+    block->occupied[1] = (point_t){0, -1};
+    block->occupied[2] = (point_t){0, 0};
+    block->occupied[3] = (point_t){1, 0};
   }
 }
 
@@ -379,7 +379,7 @@ void dropBlock(GameInfo_t *game, tetramino_t *block) {
   while (!moveBlockDown(game, block));
 }
 
-int checkBlockOutOfBounds(GameInfo_t *game, tetramino_t *block) {
+int checkBlockOutOfBounds(tetramino_t *block) {
   int res = 0;
   tetramino_t copy = *block;
   for (int i = 0; i < 4 && !res; i++) {
@@ -424,62 +424,62 @@ void prepareTetraminoI(tetramino_t *block) {
   block->type = I;
   setInitialPosition(block);
   block->pivot.y = 1;
-  block->occupied[0] = (point_t){{-1, 0}};
-  block->occupied[1] = (point_t){{0, 0}};
-  block->occupied[2] = (point_t){{1, 0}};
-  block->occupied[3] = (point_t){{2, 0}};
+  block->occupied[0] = (point_t){-1, 0};
+  block->occupied[1] = (point_t){0, 0};
+  block->occupied[2] = (point_t){1, 0};
+  block->occupied[3] = (point_t){2, 0};
 }
 
 void prepareTetraminoJ(tetramino_t *block) {
   block->type = J;
   setInitialPosition(block);
-  block->occupied[0] = (point_t){{-1, -1}};
-  block->occupied[1] = (point_t){{-1, 0}};
-  block->occupied[2] = (point_t){{0, 0}};
-  block->occupied[3] = (point_t){{1, 0}};
+  block->occupied[0] = (point_t){-1, -1};
+  block->occupied[1] = (point_t){-1, 0};
+  block->occupied[2] = (point_t){0, 0};
+  block->occupied[3] = (point_t){1, 0};
 }
 
 void prepareTetraminoL(tetramino_t *block) {
   block->type = L;
   setInitialPosition(block);
-  block->occupied[0] = (point_t){{-1, 0}};
-  block->occupied[1] = (point_t){{0, 0}};
-  block->occupied[2] = (point_t){{1, 0}};
-  block->occupied[3] = (point_t){{1, -1}};
+  block->occupied[0] = (point_t){-1, 0};
+  block->occupied[1] = (point_t){0, 0};
+  block->occupied[2] = (point_t){1, 0};
+  block->occupied[3] = (point_t){1, -1};
 }
 
 void prepareTetraminoO(tetramino_t *block) {
   block->type = O;
   setInitialPosition(block);
-  block->occupied[0] = (point_t){{0, -1}};
-  block->occupied[1] = (point_t){{1, -1}};
-  block->occupied[2] = (point_t){{0, 0}};
-  block->occupied[3] = (point_t){{1, 0}};
+  block->occupied[0] = (point_t){0, -1};
+  block->occupied[1] = (point_t){1, -1};
+  block->occupied[2] = (point_t){0, 0};
+  block->occupied[3] = (point_t){1, 0};
 }
 
 void prepareTetraminoS(tetramino_t *block) {
   block->type = S;
   setInitialPosition(block);
-  block->occupied[0] = (point_t){{-1, 0}};
-  block->occupied[1] = (point_t){{0, 0}};
-  block->occupied[2] = (point_t){{0, -1}};
-  block->occupied[3] = (point_t){{1, -1}};
+  block->occupied[0] = (point_t){-1, 0};
+  block->occupied[1] = (point_t){0, 0};
+  block->occupied[2] = (point_t){0, -1};
+  block->occupied[3] = (point_t){1, -1};
 }
 
 void prepareTetraminoT(tetramino_t *block) {
   block->type = T;
   setInitialPosition(block);
-  block->occupied[0] = (point_t){{-1, 0}};
-  block->occupied[1] = (point_t){{0, 0}};
-  block->occupied[2] = (point_t){{1, 0}};
-  block->occupied[3] = (point_t){{0, -1}};
+  block->occupied[0] = (point_t){-1, 0};
+  block->occupied[1] = (point_t){0, 0};
+  block->occupied[2] = (point_t){1, 0};
+  block->occupied[3] = (point_t){0, -1};
 }
 
 void prepareTetraminoZ(tetramino_t *block) {
   block->type = Z;
   setInitialPosition(block);
-  block->occupied[0] = (point_t){{-1, -1}};
-  block->occupied[1] = (point_t){{0, -1}};
-  block->occupied[2] = (point_t){{0, 0}};
-  block->occupied[3] = (point_t){{1, 0}};
+  block->occupied[0] = (point_t){-1, -1};
+  block->occupied[1] = (point_t){0, -1};
+  block->occupied[2] = (point_t){0, 0};
+  block->occupied[3] = (point_t){1, 0};
 }

@@ -1,37 +1,8 @@
-#include "fsm.h"
+#include "../include/fsm.h"
 
-#include <ncurses.h>
-
-#include "defines.h"
-#include "states.h"
-
-UserAction_t getUserAction(int user_input) {
-  UserAction_t action = Up;  // it's not used
-  switch (user_input) {
-    case KEY_LEFT:
-      action = Left;
-      break;
-    case KEY_RIGHT:
-      action = Right;
-      break;
-    case KEY_DOWN:
-      action = Down;
-      break;
-    case ENT_KEY:
-      action = Start;
-      break;
-    case ESC_KEY:
-      action = Terminate;
-      break;
-    case 'p':
-      action = Pause;
-      break;
-    case ' ':
-      action = Action;
-      break;
-  }
-  return action;
-}
+#include "../include/defines.h"
+#include "../include/game.h"
+#include "../include/states.h"
 
 void doUserAction(UserAction_t sig, GameContext_t *context) {
   switch (context->state) {
@@ -76,7 +47,7 @@ void doOnSpawn(UserAction_t sig, GameContext_t *context) {
   } else if (sig == Terminate) {
     tryTerminate(context);
   } else {
-    int overlap = spawnNewBlock(context->game);
+    int overlap = spawnNewBlock(context);
     if (overlap) {
       context->loop_state = PAUSE;
       context->state = GAMEOVER;
@@ -106,11 +77,11 @@ void doOnMoving(UserAction_t sig, GameContext_t *context) {
   } else if (sig == Terminate) {
     tryTerminate(context);
   } else if (sig == Up) {  // remove
-    int cant_move = moveBlockUp(context->game, context->block);
-    if (cant_move) {
-      context->state = COLLIDING;
-      doOnColliding(sig, context);
-    }
+    // int cant_move = moveBlockUp(context->game, context->block);
+    // if (cant_move) {
+    //   context->state = COLLIDING;
+    //   doOnColliding(sig, context);
+    // }
   } else if (sig == Down) {
     int cant_move = moveBlockDown(context->game, context->block);
     if (cant_move) {
@@ -165,8 +136,8 @@ void doOnColliding(UserAction_t sig, GameContext_t *context) {
 
 void doOnGameOver(UserAction_t sig, GameContext_t *context) {
   if (sig == Start) {
-    context->state = Start;
-    context->loop_state = Pause;
+    context->state = START;
+    context->loop_state = PAUSE;
     doOnStart(Start, context);
   } else if (sig == Terminate) {
     tryTerminate(context);
@@ -175,7 +146,7 @@ void doOnGameOver(UserAction_t sig, GameContext_t *context) {
 
 void tryAction(GameContext_t *context) {
   int can_rotate = !checkRotationCollision(context->game, context->block);
-  if (can_rotate) rotateBlock(context->game, context->block);
+  if (can_rotate) rotateBlock(context->block);
 }
 
 void tryPause(GameContext_t *context) {

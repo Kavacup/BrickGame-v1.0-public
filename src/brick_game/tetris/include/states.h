@@ -8,10 +8,9 @@
 /**
  * Rotates the block clockwise
  *
- * @param game current game state
  * @param block block about to be rotated
  */
-void rotateBlock(GameInfo_t *game, tetramino_t *block);
+void rotateBlock(tetramino_t *block);
 
 /**
  * Checks if the block can rotate clockwise
@@ -108,50 +107,44 @@ int checkRotationCollisionSL(GameInfo_t *game, tetramino_t *block);
 /**
  * Rotates the I block clockwise
  *
- * @param game current game state
  * @param block block about to be rotated
  */
-void rotateI(GameInfo_t *game, tetramino_t *block);
+void rotateI(tetramino_t *block);
 
 /**
  * Rotates the J block clockwise
  *
- * @param game current game state
  * @param block block about to be rotated
  */
-void rotateJ(GameInfo_t *game, tetramino_t *block);
+void rotateJ(tetramino_t *block);
 
 /**
  * Rotates the L block clockwise
  *
- * @param game current game state
  * @param block block about to be rotated
  */
-void rotateL(GameInfo_t *game, tetramino_t *block);
+void rotateL(tetramino_t *block);
 
 /**
  * Rotates the S block clockwise
  *
- * @param game current game state
  * @param block block about to be rotated
  */
-void rotateS(GameInfo_t *game, tetramino_t *block);
+void rotateS(tetramino_t *block);
 
 /**
  * Rotates the T block clockwise
  *
- * @param game current game state
  * @param block block about to be rotated
  */
-void rotateT(GameInfo_t *game, tetramino_t *block);
+void rotateT(tetramino_t *block);
 
 /**
  * Rotates the Z block clockwise
  *
- * @param game current game state
  * @param block block about to be rotated
  */
-void rotateZ(GameInfo_t *game, tetramino_t *block);
+void rotateZ(tetramino_t *block);
 
 /**
  * Sets the position of the block
@@ -227,11 +220,10 @@ void dropBlock(GameInfo_t *game, tetramino_t *block);
  * Checks if the block is out of the game field.
  * OOB means any of it's point coordinates < 0 or > field size
  *
- * @param game current game state
  * @param block target block
  * @return 1 if the block is out of bounds, 0 otherwise
  */
-int checkBlockOutOfBounds(GameInfo_t *game, tetramino_t *block);
+int checkBlockOutOfBounds(tetramino_t *block);
 
 /**
  * Fills the tetramino structure

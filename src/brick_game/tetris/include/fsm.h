@@ -2,30 +2,8 @@
 #ifndef FSM_H
 #define FSM_H
 
-#include "game.h"
+#include "objects.h"
 #include "tetrisAPI.h"
-
-typedef enum {
-  START,
-  SPAWN,
-  ACTION,
-  MOVING,
-  SHIFTING,
-  COLLIDING,
-  GAMEOVER
-} game_state;
-
-typedef enum { PAUSE, RESUME, TERMINATE } game_loop_state;
-
-/**
- * Converts user input to action
- *
- * @param user_input user input from front end (key)
- * @return recognized by back end UserAction_t
- *
- * @attention move to front end
- */
-UserAction_t getUserAction(int user_input);
 
 /**
  * Handles user input and updates game state accordingly to its current state

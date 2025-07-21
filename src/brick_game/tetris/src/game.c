@@ -1,8 +1,10 @@
 #include "../include/game.h"
 
 #include <stdlib.h>
+#include <time.h>
 
 #include "../include/defines.h"
+#include "../include/states.h"
 
 void clearGrid(GameInfo_t *game) {
   for (int i = 0; i < FIELD_HEIGHT; i++) {
@@ -20,7 +22,7 @@ int clearFilledRows(GameInfo_t *game) {
       clearRow(game, row);
       ++cleared;
     } else if (cleared > 0) {
-      moveRowDown(row, cleared, 1);
+      moveRowDown(game, row, 1);
     }
   }
   return cleared;
@@ -70,7 +72,6 @@ tetramino_type_t getRandomTetramino() { return (tetramino_type_t)(rand() % 7); }
 
 int spawnNewBlock(GameContext_t *context) {
   int overlap = 0;
-  GameContext_t *context = getGameContext();
   tetramino_t *block = context->next;
   for (int i = 0; i < 4 && !overlap; i++) {
     int x = block->pivot.x + block->occupied[i].x;
@@ -84,7 +85,7 @@ int spawnNewBlock(GameContext_t *context) {
 
 GameInfo_t *getGameInfo() {
   static GameInfo_t info = {0};
-  static initialized = 0;
+  static int initialized = 0;
   if (!initialized) {
     info.field = calloc(FIELD_HEIGHT, sizeof(int *));
     for (int i = 0; i < FIELD_HEIGHT; i++) {
@@ -101,7 +102,7 @@ GameInfo_t *getGameInfo() {
 
 GameContext_t *getGameContext() {
   static GameContext_t context = {NULL, NULL, NULL, START, PAUSE};
-  static initialized = 0;
+  static int initialized = 0;
   if (!initialized) {
     srand(time(NULL));
     context.game = getGameInfo();

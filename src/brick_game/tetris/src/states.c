@@ -349,6 +349,7 @@ int checkMovementCollision(GameInfo_t *game, tetramino_t *block,
   int res = 0;
   tetramino_t copy = *block;
   moveBlock(&copy, direction);
+  res = checkBlockOutOfBounds(&copy);
   for (int i = 0; i < 4 && !res; i++) {
     int x = copy.pivot.x + copy.occupied[i].x;
     int y = copy.pivot.y + copy.occupied[i].y;
@@ -415,19 +416,18 @@ void prepareTetramino(tetramino_t *block, tetramino_type_t type) {
     case Z:
       prepareTetraminoZ(block);
       break;
-    default:
-      break;
   }
 }
 
 void prepareTetraminoI(tetramino_t *block) {
   block->type = I;
   setInitialPosition(block);
-  block->pivot.y = 1;
+  block->pivot.y = 0;
   block->occupied[0] = (point_t){-1, 0};
   block->occupied[1] = (point_t){0, 0};
   block->occupied[2] = (point_t){1, 0};
   block->occupied[3] = (point_t){2, 0};
+  block->state = S0;
 }
 
 void prepareTetraminoJ(tetramino_t *block) {
@@ -437,6 +437,7 @@ void prepareTetraminoJ(tetramino_t *block) {
   block->occupied[1] = (point_t){-1, 0};
   block->occupied[2] = (point_t){0, 0};
   block->occupied[3] = (point_t){1, 0};
+  block->state = S0;
 }
 
 void prepareTetraminoL(tetramino_t *block) {
@@ -446,6 +447,7 @@ void prepareTetraminoL(tetramino_t *block) {
   block->occupied[1] = (point_t){0, 0};
   block->occupied[2] = (point_t){1, 0};
   block->occupied[3] = (point_t){1, -1};
+  block->state = S0;
 }
 
 void prepareTetraminoO(tetramino_t *block) {
@@ -455,6 +457,7 @@ void prepareTetraminoO(tetramino_t *block) {
   block->occupied[1] = (point_t){1, -1};
   block->occupied[2] = (point_t){0, 0};
   block->occupied[3] = (point_t){1, 0};
+  block->state = S0;
 }
 
 void prepareTetraminoS(tetramino_t *block) {
@@ -464,6 +467,7 @@ void prepareTetraminoS(tetramino_t *block) {
   block->occupied[1] = (point_t){0, 0};
   block->occupied[2] = (point_t){0, -1};
   block->occupied[3] = (point_t){1, -1};
+  block->state = S0;
 }
 
 void prepareTetraminoT(tetramino_t *block) {
@@ -473,6 +477,7 @@ void prepareTetraminoT(tetramino_t *block) {
   block->occupied[1] = (point_t){0, 0};
   block->occupied[2] = (point_t){1, 0};
   block->occupied[3] = (point_t){0, -1};
+  block->state = S0;
 }
 
 void prepareTetraminoZ(tetramino_t *block) {
@@ -482,4 +487,5 @@ void prepareTetraminoZ(tetramino_t *block) {
   block->occupied[1] = (point_t){0, -1};
   block->occupied[2] = (point_t){0, 0};
   block->occupied[3] = (point_t){1, 0};
+  block->state = S0;
 }

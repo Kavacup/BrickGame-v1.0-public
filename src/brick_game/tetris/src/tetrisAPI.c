@@ -11,6 +11,7 @@ void userInput(UserAction_t action, bool hold) {
 
 GameInfo_t updateCurrentState() {
   GameContext_t *context = getGameContext();
-  GameInfo_t game = *(context->game);
-  return game;
+  GameInfo_t *game = context->game;
+  placeTetramino(game, context->block);
+  return *game;
 }

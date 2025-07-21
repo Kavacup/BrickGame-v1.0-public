@@ -1,5 +1,7 @@
 #include "../include/fsm.h"
 
+#include <stdlib.h>
+
 #include "../include/defines.h"
 #include "../include/game.h"
 #include "../include/states.h"
@@ -35,7 +37,8 @@ void doOnStart(UserAction_t sig, GameContext_t *context) {
     tryPause(context);
   } else if (sig == Terminate) {
     tryTerminate(context);
-  } else if (sig == Start) {
+  } else if (sig == Start || sig == Action || sig == Up || sig == Down ||
+             sig == Left || sig == Right) {
     context->state = SPAWN;
     context->loop_state = RESUME;
   }
@@ -68,6 +71,8 @@ void doOnAction(UserAction_t sig, GameContext_t *context) {
   } else if (sig == Up || sig == Down || sig == Left || sig == Right) {
     context->state = MOVING;
     doOnMoving(sig, context);
+  } else {
+    context->state = MOVING;
   }
 }
 
@@ -89,20 +94,14 @@ void doOnMoving(UserAction_t sig, GameContext_t *context) {
       doOnColliding(sig, context);
     }
   } else if (sig == Left) {
-    int cant_move = moveBlockLeft(context->game, context->block);
-    if (cant_move) {
-      context->state = COLLIDING;
-      doOnColliding(sig, context);
-    }
+    moveBlockLeft(context->game, context->block);
   } else if (sig == Right) {
-    int cant_move = moveBlockRight(context->game, context->block);
-    if (cant_move) {
-      context->state = COLLIDING;
-      doOnColliding(sig, context);
-    }
+    moveBlockRight(context->game, context->block);
   } else if (sig == Action) {
     context->state = ACTION;
     doOnAction(sig, context);
+  } else {
+    context->state = SHIFTING;
   }
 }
 
@@ -119,6 +118,8 @@ void doOnShifting(UserAction_t sig, GameContext_t *context) {
     if (cant_move) {
       context->state = COLLIDING;
       doOnColliding(sig, context);
+    } else {
+      context->state = MOVING;
     }
   }
 }
@@ -131,6 +132,9 @@ void doOnColliding(UserAction_t sig, GameContext_t *context) {
   } else {
     placeTetramino(context->game, context->block);
     clearFilledRows(context->game);
+    free(context->block);
+    context->block = NULL;
+    context->state = SPAWN;
   }
 }
 

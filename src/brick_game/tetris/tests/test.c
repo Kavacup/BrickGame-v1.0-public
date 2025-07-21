@@ -5,6 +5,7 @@
 
 int main(void) {
   Suite *(*suites[])(void) = {
+      prepareTetraminoSuite, checkOOBSuite,
       NULL  // Sentinel to mark the end of the array
   };
 

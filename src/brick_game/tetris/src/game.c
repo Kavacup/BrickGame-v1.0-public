@@ -52,6 +52,7 @@ void moveRowDown(GameInfo_t *game, int row, int offset) {
 
 tetramino_t *getTetramino(tetramino_type_t type) {
   tetramino_t *res = malloc(sizeof(tetramino_t));
+  for (int i = 0; i < 4; i++) res->occupied[i] = (point_t){0, 0};
   prepareTetramino(res, type);
   return res;
 }
@@ -64,7 +65,7 @@ int placeTetramino(GameInfo_t *game, tetramino_t *block) {
     if (y == 0) reached = 1;
     game->field[y][x] = block->type;
   }
-  free(block);
+  // free(block);
   return reached;
 }
 
@@ -106,6 +107,7 @@ GameContext_t *getGameContext() {
   if (!initialized) {
     srand(time(NULL));
     context.game = getGameInfo();
+    context.block = getTetramino(getRandomTetramino());
     context.next = getTetramino(getRandomTetramino());
     initialized = 1;
   }

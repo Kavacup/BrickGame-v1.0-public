@@ -2,6 +2,7 @@
 #ifndef GAME_H
 #define GAME_H
 
+#include "fsm.h"
 #include "objects.h"
 #include "tetrisAPI.h"
 
@@ -9,6 +10,8 @@ typedef struct {
   GameInfo_t *game;
   tetramino_t *block;
   tetramino_t *next;
+  game_state state;
+  game_loop_state loop_state;
 } GameContext_t;
 
 /**
@@ -84,8 +87,6 @@ tetramino_type_t getRandomTetramino();
  * @return 0 on successful spawn, 1 if the space is occupied
  */
 int spawnNewBlock(GameContext_t *context);
-
-void generateNextBlock(GameContext_t *context);
 
 /**
  * Returns static game info structure

@@ -100,12 +100,11 @@ GameInfo_t *getGameInfo() {
 }
 
 GameContext_t *getGameContext() {
-  static GameContext_t context = {NULL, NULL, NULL};
+  static GameContext_t context = {NULL, NULL, NULL, START, PAUSE};
   static initialized = 0;
   if (!initialized) {
     srand(time(NULL));
     context.game = getGameInfo();
-    context.block = getTetramino(getRandomTetramino());
     context.next = getTetramino(getRandomTetramino());
     initialized = 1;
   }
